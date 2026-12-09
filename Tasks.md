@@ -1,5 +1,5 @@
 ### Alaa — Puzzle Logic
-- [ ] Represent a 3×3 board in C++
+- [X] Represent a 3×3 board in C++
 - [ ] Define valid moves
 - [ ] Generate new states after each move
 - [ ] Check if the puzzle is solvable
