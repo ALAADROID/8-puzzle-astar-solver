@@ -1,7 +1,7 @@
 ### Alaa — Puzzle Logic
 - [X] Represent a 3×3 board in C++
 - [X] Define valid moves
-- [ ] Generate new states after each move
+- [X] Generate new states after each move
 - [ ] Check if the puzzle is solvable
 
 ### Metin — A* Algorithm
