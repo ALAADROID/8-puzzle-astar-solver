@@ -1,6 +1,38 @@
 #include <iostream>
 using namespace std;
 
+bool isSolvable(int board[3][3]) {
+
+    // Convert the board into a 1D array
+    int tiles[8];
+    int index = 0;
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+
+            if (board[i][j] != 0) {
+                tiles[index] = board[i][j];
+                index++;
+            }
+        }
+    }
+
+    // Count inversions
+    int inversions = 0;
+
+    for (int i = 0; i < 8; i++) {
+        for (int j = i + 1; j < 8; j++) {
+
+            if (tiles[i] > tiles[j]) {
+                inversions++;
+            }
+        }
+    }
+
+    // Check if the number of inversions is even
+    return inversions % 2 == 0;
+}
+
 int main() {
 
     int board[3][3] = {
