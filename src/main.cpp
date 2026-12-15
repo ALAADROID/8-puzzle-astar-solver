@@ -41,6 +41,14 @@ int main() {
         {7, 5, 8}
     };
 
+    if (isSolvable(board)) {
+    cout << "Puzzle is solvable!\n";
+    }
+    else {
+        cout << "Puzzle is NOT solvable!\n";
+        return 0;
+    }
+
     // Find the empty tile
     int row, col;
 
