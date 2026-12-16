@@ -1,10 +1,10 @@
-
 #include <iostream>
 #include <cstdlib>
 #include <queue>
 #include <vector>
 #include <map>
 #include <string>
+#include <chrono>
 using namespace std;
 
 // Check whether the puzzle is solvable.
@@ -54,6 +54,16 @@ int manhattanDistance(int board[3][3]) {
     return total;
 }
 
+// Print a puzzle board.
+void printBoard(int board[3][3]) {
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << board[i][j] << " ";
+        }
+        cout << endl;
+    }
+}
+
 // Each node stores a board, its costs, and the path.
 struct Node {
     int board[3][3];
@@ -98,6 +108,8 @@ void aStar(int board[3][3]) {
     priority_queue<Node, vector<Node>, LowerPriority> open;
     map<string, int> bestG;
 
+    int exploredStates = 0;
+
     int rowChange[] = {-1, 1, 0, 0};
     int colChange[] = {0, 0, -1, 1};
     string directions[] = {"Up", "Down", "Left", "Right"};
@@ -123,14 +135,22 @@ void aStar(int board[3][3]) {
             continue;
         }
 
+        // Count states actually processed by A*.
+        exploredStates++;
+
         if (current.h == 0) {
-            cout << "Minimum moves: " << current.g << endl;
+            cout << "\nMinimum moves: " << current.g << endl;
 
             for (int i = 0; i < current.g; i++) {
                 int direction = current.moves[i];
                 cout << "Move " << i + 1 << ": "
                      << directions[direction] << endl;
             }
+
+            cout << "\nGoal Board:\n";
+            printBoard(current.board);
+
+            cout << "\nExplored states: " << exploredStates << endl;
 
             return;
         }
@@ -174,6 +194,7 @@ void aStar(int board[3][3]) {
     }
 
     cout << "No solution found." << endl;
+    cout << "Explored states: " << exploredStates << endl;
 }
 
 int main() {
@@ -184,17 +205,22 @@ int main() {
     };
 
     cout << "Initial Board:\n";
-
-    for (int i = 0; i < 3; i++) {
-        for (int j = 0; j < 3; j++) {
-            cout << board[i][j] << " ";
-        }
-        cout << endl;
-    }
+    printBoard(board);
 
     if (isSolvable(board)) {
         cout << "\nPuzzle is solvable!\n";
+
+        // Measure the execution time of A*.
+        auto startTime = chrono::high_resolution_clock::now();
+
         aStar(board);
+
+        auto endTime = chrono::high_resolution_clock::now();
+
+        chrono::duration<double, milli> duration = endTime - startTime;
+
+        cout << "\nExecution time: " << duration.count()
+             << " milliseconds" << endl;
     }
     else {
         cout << "\nPuzzle is NOT solvable!\n";
