@@ -2,13 +2,13 @@
 - [X] Represent a 3×3 board in C++
 - [X] Define valid moves
 - [X] Generate new states after each move
-- [ ] Check if the puzzle is solvable
+- [X] Check if the puzzle is solvable
 
 ### Metin — A* Algorithm
-- [ ] Implement Manhattan Distance
-- [ ] Implement A* Search
-- [ ] Use a Priority Queue
-- [ ] Select the next state to explore
+- [X] Implement Manhattan Distance
+- [X] Implement A* Search
+- [X] Use a Priority Queue
+- [X] Select the next state to explore
 
 ### Naji — Testing & Documentation
 - [ ] Prepare test cases
