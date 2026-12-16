@@ -71,7 +71,7 @@ struct LowerPriority {
         if (scoreA == scoreB) return a.h > b.h;
         return scoreA > scoreB;
     }
-}
+};
 
 // Convert a board into a string key.
 string boardKey(int board[3][3]) {
