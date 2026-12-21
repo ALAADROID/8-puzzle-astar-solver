@@ -11,7 +11,7 @@
 - [X] Select the next state to explore
 
 ### Naji — Testing & Documentation
-- [ ] Prepare test cases
-- [ ] Verify solution correctness
-- [ ] Measure explored states and execution time
-- [ ] Prepare the report and visuals for the presentation
+- [X] Prepare test cases
+- [X] Verify solution correctness
+- [X] Measure explored states and execution time
+- [X] Prepare the report and visuals for the presentation
